@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PE-LAB — Stellar Experiment Hub · Prof. Mornye</title>
+  <meta name="description" content="PE-LAB: Kumpulan eksperimen web serba 'Pe-' karya Fikri, bertema Professor Mornye." />
+  <link rel="icon" type="image/avif" href="Mornye/T_IconRoleHead256_61_UI.avif" />
+
+  <!-- Fonts: Editorial Serif for Mornye's Ideal, Clean Tech Sans for UI, Mono for Lab Telemetry -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Starfield & Orbital Astrolabe Canvas -->
+  <canvas id="stellar-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Celestial Gradient Glows -->
+  <div class="ambient-glow ambient-glow--sapphire" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--ruby" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--lavender" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <!-- Top Observatory Bar -->
+    <header class="top-bar">
+      <div class="top-bar__brand">
+        <img
+          src="Mornye/SP_IconMoNingB1FavIcon.avif"
+          alt="Mornye Sigil"
+          class="top-bar__sigil"
+          width="26"
+          height="26"
+        />
+        <span class="top-bar__code">PE-LAB <span class="divider">//</span> ARCHIVE</span>
+      </div>
+
+      <div class="top-bar__actions">
+        <span class="status-pill" title="Observatory active">
+          <span class="status-pill__dot" aria-hidden="true"></span>
+          <span>LAB ONLINE</span>
+        </span>
+        <a
+          href="https://github.com/fikrisalim-ra"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="icon-btn"
+          aria-label="GitHub fikrisalim-ra"
+          title="GitHub @fikrisalim-ra"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="M12 0.297C5.373 0.297 0 5.67 0 12.297c0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.015 2.898-.015 3.293 0 .322.216.694.825.576C20.565 22.092 24 17.592 24 12.297 24 5.67 18.627.297 12 .297z"/>
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <main class="main-stack">
+      <!-- Hero Profile Card: Professor Mornye Theme -->
+      <section class="hero-card glass-panel reveal" aria-label="Profil PE-LAB">
+        <div class="hero-card__bg-sigil" aria-hidden="true">
+          <img src="Mornye/SP_IconMoNingB1FavIcon.avif" alt="" />
+        </div>
+
+        <div class="hero-card__inner">
+          <div class="hero-portrait">
+            <div class="hero-portrait__orbit" aria-hidden="true"></div>
+            <div class="hero-portrait__frame">
+              <img
+                src="Mornye/HAOfKiObsAABHR_.jpg"
+                alt="Professor Mornye"
+                class="hero-portrait__img"
+              />
+            </div>
+            <img
+              src="Mornye/T_Treasure132_UI.avif"
+              alt=""
+              class="hero-portrait__halo-relic"
+              aria-hidden="true"
+            />
+          </div>
+
+          <div class="hero-meta">
+            <div class="hero-eyebrow">
+              <span class="hero-eyebrow__tag">PROF. MORNYE EDITION</span>
+              <span class="hero-eyebrow__sep">·</span>
+              <span class="hero-eyebrow__sub">SERBA "PE-"</span>
+            </div>
+
+            <h1 class="hero-title">PE-LAB</h1>
+
+            <p class="hero-desc">
+              Portal eksperimen web iseng tapi niat bikinan <strong>Fikri</strong>.
+              Semua proyek di sini sengaja dinamain awalan <em>"Pe-"</em> —
+              dipandu langsung sama persona <strong>Professor Mornye</strong>.
+            </p>
+
+            <div class="hero-stats">
+              <div class="stat-chip">
+                <span class="stat-chip__val">05</span>
+                <span class="stat-chip__label">Active</span>
+              </div>
+              <div class="stat-chip">
+                <span class="stat-chip__val">01+</span>
+                <span class="stat-chip__label">In Orbit</span>
+              </div>
+              <a
+                href="https://github.com/fikrisalim-ra"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="stat-chip stat-chip--link"
+              >
+                <span class="stat-chip__val">@fikrisalim-ra</span>
+                <span class="stat-chip__arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mornye's Ideal: Interactive Voice Transmission -->
+      <section class="ideal-card glass-panel reveal" aria-label="Voice Line Ideal Professor Mornye">
+        <div class="ideal-card__header">
+          <div class="ideal-card__identity">
+            <img
+              src="Mornye/T_IconRoleHead256_61_UI.avif"
+              alt="Avatar Professor Mornye"
+              class="ideal-card__avatar"
+              width="42"
+              height="42"
+            />
+            <div>
+              <div class="ideal-card__kicker">VOICE LOG // MORNYE'S IDEAL</div>
+              <h2 class="ideal-card__title">Reaching the Stellar Seas</h2>
+            </div>
+          </div>
+
+          <div class="ideal-card__relic" title="Mornye's Silver Hairpins">
+            <img
+              src="Mornye/T_Treasure131_UI.avif"
+              alt=""
+              width="34"
+              height="34"
+              aria-hidden="true"
+            />
+          </div>
+        </div>
+
+        <!-- Audio Player Controls -->
+        <div class="voice-player" id="voice-player">
+          <audio id="mornye-audio" preload="metadata">
+            <source src="Mornye/play_favor_word_moning_sys_dream_ja.opus" type="audio/ogg; codecs=opus" />
+            <source src="Mornye/play_favor_word_moning_sys_dream_ja.opus" type="audio/opus" />
+          </audio>
+
+          <button
+            type="button"
+            class="voice-btn"
+            id="play-toggle-btn"
+            aria-label="Putar voice Professor Mornye"
+            aria-pressed="false"
+          >
+            <svg class="icon-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M8 5.14v14l11-7-11-7z" />
+            </svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z" />
+            </svg>
+          </button>
+
+          <div class="voice-player__center">
+            <div class="voice-player__top-row">
+              <span class="voice-status" id="voice-status">Putar Voice · JP Audio</span>
+              <span class="voice-time" id="voice-time">00:00 / 00:00</span>
+            </div>
+
+            <div
+              class="voice-progress"
+              id="voice-progress"
+              role="slider"
+              tabindex="0"
+              aria-label="Progress audio voice Mornye"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <div class="voice-progress__track">
+                <div class="voice-progress__fill" id="voice-progress-fill"></div>
+                <div class="voice-progress__thumb" id="voice-progress-thumb"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="voice-eq" id="voice-eq" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+
+        <!-- Script / Transcript -->
+        <blockquote class="ideal-quote" id="ideal-quote">
+          <p class="ideal-quote__line" data-start="0" data-end="0.34">
+            "Long before humanity was born, the stars were already there. When we gaze up at their radiance, we're seeing only a fragment of time, cast across the depths of the universe.
+          </p>
+          <p class="ideal-quote__line" data-start="0.34" data-end="0.78">
+            Yet, small as we may be, we dare to dream of crossing that vast gulf of space. With our fleeting forms, we challenge that ancient silence. We will prove that the beyond is not unreachable, and that one day, we will touch the stellar seas ourselves.
+          </p>
+          <p class="ideal-quote__line ideal-quote__line--closing" data-start="0.78" data-end="1.01">
+            That is the future I wish to reach... together, with everyone."
+          </p>
+        </blockquote>
+      </section>
+
+      <!-- Active Projects Linktree List -->
+      <section class="projects-section reveal" aria-labelledby="projects-heading">
+        <div class="section-head">
+          <div class="section-head__left">
+            <span class="section-head__dot" aria-hidden="true"></span>
+            <h2 id="projects-heading" class="section-head__title">Active Experiments</h2>
+          </div>
+          <span class="section-head__count">05 DEPLOYED</span>
+        </div>
+
+        <div class="link-list">
+          <!-- PE-01: Personal Tierlist -->
+          <a
+            href="https://fikrisalim-ra.github.io/Personal-Tierlist/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-card glass-panel"
+          >
+            <div class="project-card__thumb">
+              <img
+                src="Personal%20Tierlist-01.jpg"
+                alt="Ikon Personal Tierlist"
+                loading="lazy"
+              />
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__top">
+                <span class="project-code">PE-01</span>
+                <span class="project-tag">Tier Maker</span>
+              </div>
+              <h3 class="project-card__title">Personal Tierlist</h3>
+              <p class="project-card__desc">
+                Susun dan rapihin tier list versi sendiri — cocok buat ranking karakter, game, atau hal random lainnya.
+              </p>
+            </div>
+            <div class="project-card__action" aria-hidden="true">
+              <span class="arrow-circle">↗</span>
+            </div>
+          </a>
+
+          <!-- PE-02: Pengingat (N.A.N.A) -->
+          <a
+            href="https://fikrisalim-ra.github.io/N.A.N.A/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-card glass-panel"
+          >
+            <div class="project-card__thumb project-card__thumb--light">
+              <img
+                src="nana%20bg%20white-01%20Pengingat.jpg"
+                alt="Ikon Pengingat N.A.N.A"
+                loading="lazy"
+              />
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__top">
+                <span class="project-code">PE-02</span>
+                <span class="project-tag project-tag--accent">N.A.N.A</span>
+              </div>
+              <h3 class="project-card__title">Pengingat</h3>
+              <p class="project-card__desc">
+                Benernya namanya bukan pengingat sih, tapi biar konsisten masuk geng "Pe-" yaudah lah ya~
+              </p>
+            </div>
+            <div class="project-card__action" aria-hidden="true">
+              <span class="arrow-circle">↗</span>
+            </div>
+          </a>
+
+          <!-- PE-03: Penghitaman -->
+          <a
+            href="https://fikrisalim-ra.github.io/Penghitaman/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-card glass-panel"
+          >
+            <div class="project-card__thumb">
+              <img
+                src="Penghitaman.jpg"
+                alt="Ikon Penghitaman"
+                loading="lazy"
+              />
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__top">
+                <span class="project-code">PE-03</span>
+                <span class="project-tag">Meme Lab</span>
+              </div>
+              <h3 class="project-card__title">Penghitaman</h3>
+              <p class="project-card__desc">
+                Eksperimen klasik penghitaman karakter. Simpel, instan, dan bikin tongkrongan langsung rame.
+              </p>
+            </div>
+            <div class="project-card__action" aria-hidden="true">
+              <span class="arrow-circle">↗</span>
+            </div>
+          </a>
+
+          <!-- PE-04: Penghapusan -->
+          <a
+            href="https://fikrisalim-ra.github.io/Penghapusan/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-card glass-panel"
+          >
+            <div class="project-card__thumb">
+              <img
+                src="Penghapusan-01.png"
+                alt="Ikon Penghapusan"
+                loading="lazy"
+              />
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__top">
+                <span class="project-code">PE-04</span>
+                <span class="project-tag">Utility</span>
+              </div>
+              <h3 class="project-card__title">Penghapusan</h3>
+              <p class="project-card__desc">
+                Alat bersih-bersih & penghapusan cepat langsung dari browser tanpa ribet instal aplikasi.
+              </p>
+            </div>
+            <div class="project-card__action" aria-hidden="true">
+              <span class="arrow-circle">↗</span>
+            </div>
+          </a>
+
+          <!-- PE-05: Pemujian -->
+          <a
+            href="https://fikrisalim-ra.github.io/Pemujian/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-card glass-panel"
+          >
+            <div class="project-card__thumb project-card__thumb--pixel">
+              <img
+                src="Pemujian.png"
+                alt="Ikon Pemujian"
+                loading="lazy"
+              />
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__top">
+                <span class="project-code">PE-05</span>
+                <span class="project-tag project-tag--ruby">Good Vibes</span>
+              </div>
+              <h3 class="project-card__title">Pemujian</h3>
+              <p class="project-card__desc">
+                Butuh validasi atau suntikan pujian mendadak? Mampir sini dulu biar mood balik naik.
+              </p>
+            </div>
+            <div class="project-card__action" aria-hidden="true">
+              <span class="arrow-circle">↗</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Coming Soon Section -->
+      <section class="coming-section reveal" aria-labelledby="coming-heading">
+        <div class="section-head">
+          <div class="section-head__left">
+            <span class="section-head__dot section-head__dot--gold" aria-hidden="true"></span>
+            <h2 id="coming-heading" class="section-head__title">Next in Orbit</h2>
+          </div>
+          <span class="section-head__count">COMING SOON</span>
+        </div>
+
+        <button
+          type="button"
+          class="coming-card glass-panel"
+          id="coming-soon-card"
+          aria-describedby="coming-toast"
+        >
+          <div class="coming-card__thumb">
+            <img
+              src="Mornye/%E8%8E%AB%E5%AE%81-%E5%86%AC%E8%A3%85_%E8%8C%B6%203_2026-09-07-15-42-24-160.webp"
+              alt="Chibi Mornye minum teh"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="coming-card__body">
+            <div class="project-card__top">
+              <span class="project-code project-code--gold">PE-06 // ???</span>
+              <span class="coming-badge">
+                <span class="coming-badge__pulse" aria-hidden="true"></span>
+                IN PROGRESS
+              </span>
+            </div>
+            <h3 class="coming-card__title">Project "Pe-" Selanjutnya...</h3>
+            <p class="coming-card__desc">
+              Masih diracik sambil nyeruput teh bareng Prof. Mornye. Klik kartu ini buat intip catatan lab!
+            </p>
+          </div>
+
+          <div class="coming-card__radar" aria-hidden="true">
+            <span class="radar-ring"></span>
+            <span class="radar-core">✦</span>
+          </div>
+        </button>
+
+        <div class="lab-note" id="coming-toast" role="status" aria-live="polite" hidden></div>
+      </section>
+
+      <!-- GitHub CTA & Footer -->
+      <footer class="footer-section reveal">
+        <a
+          href="https://github.com/fikrisalim-ra"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="github-banner glass-panel"
+        >
+          <div class="github-banner__left">
+            <div class="github-banner__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                <path d="M12 0.297C5.373 0.297 0 5.67 0 12.297c0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.015 2.898-.015 3.293 0 .322.216.694.825.576C20.565 22.092 24 17.592 24 12.297 24 5.67 18.627.297 12 .297z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="github-banner__title">github.com/fikrisalim-ra</div>
+              <div class="github-banner__sub">Intip repo, kode eksperimen, dan update terbaru di GitHub</div>
+            </div>
+          </div>
+          <span class="arrow-circle" aria-hidden="true">↗</span>
+        </a>
+
+        <div class="footer-credit">
+          <span>PE-LAB · Curated by Fikri</span>
+          <span class="divider">✦</span>
+          <span>Stellar Theme: Professor Mornye</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
