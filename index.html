@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PE-LAB — Web Experiments &amp; Directory · Fikri</title>
+  <title>PE-LAB — Web Experiments &amp; Directory</title>
   <meta name="description"
     content="PE-LAB: Hub & direktori web eksperimen serba 'Pe-', project skripsi, dan community web bikinan Fikri, bertema Professor Mornye." />
 
@@ -22,6 +22,9 @@
 </head>
 
 <body>
+  <!-- Subtle Top Reading Progress Beam -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
   <!-- Ambient Starfield, Shooting Stars & Orbital Astrolabe Canvas -->
   <canvas id="stellar-canvas" aria-hidden="true"></canvas>
 
@@ -39,14 +42,14 @@
         <span class="brand-crest">
           <img src="Mornye/Hair%20Pin.avif" alt="Ikon PE-LAB" class="brand-crest__img" width="24" height="24" />
         </span>
-        <span class="top-bar__code">PE-LAB <span class="divider">//</span> FIKRI</span>
+        <span class="top-bar__code">PE-LAB</span>
       </a>
 
       <nav class="top-bar__nav" aria-label="Navigasi cepat">
-        <a href="#pe-lab" class="nav-link">PE-Lab</a>
-        <a href="#side-projects" class="nav-link">Skripsi &amp; Side</a>
-        <a href="#community" class="nav-link">Community</a>
-        <a href="#mornye-ideal" class="nav-link">Ideal</a>
+        <a href="#pe-lab" class="nav-link" data-nav="pe-lab">PE-Lab</a>
+        <a href="#side-projects" class="nav-link" data-nav="side-projects">Skripsi &amp; Side</a>
+        <a href="#community" class="nav-link" data-nav="community">Community</a>
+        <a href="#mornye-ideal" class="nav-link" data-nav="mornye-ideal">Ideal</a>
       </nav>
 
       <div class="top-bar__actions">
@@ -70,15 +73,20 @@
 
     <main class="main-stack" id="top">
       <!-- ==================================================================
-           HERO: SEMI-PORTFOLIO INTRO (PE-LAB + FIKRI)
+           HERO: CLEAN & AIRY BANNER (PE-LAB + FIKRI)
            ================================================================== -->
       <section class="hero-card glass-panel reveal is-visible" aria-label="Profil PE-LAB dan Fikri">
         <div class="hero-card__bg-sigil" aria-hidden="true">
           <img src="Mornye/resonanceskill.avif" alt="" />
         </div>
 
+        <span class="hero-status-badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          DIRECTORY HUB
+        </span>
+
         <div class="hero-card__inner">
-          <!-- Mornye Portrait (tanpa Starstack overlay karena sudah ada di art-nya) -->
+          <!-- Mornye Portrait -->
           <div class="hero-portrait">
             <div class="hero-portrait__orbit" aria-hidden="true"></div>
             <div class="hero-portrait__frame">
@@ -90,50 +98,27 @@
           </div>
 
           <div class="hero-meta">
-            <div class="hero-eyebrow">
-              <span class="hero-eyebrow__tag">
-                <span class="status-dot" aria-hidden="true"></span>
-                DIRECTORY HUB
-              </span>
-              <span class="hero-eyebrow__sep">·</span>
-              <span class="hero-eyebrow__sub">PROF. MORNYE EDITION</span>
-            </div>
+            <h1 class="hero-title">PE-LAB</h1>
 
-            <div class="hero-title-row">
-              <h1 class="hero-title">PE-LAB</h1>
-              <span class="hero-handle">by Fikri</span>
-            </div>
-
-            <!-- Edit perkenalan singkat tentang dirimu & PE-LAB di sini -->
             <p class="hero-desc">
-              Halo, aku <strong>Fikri</strong> — mahasiswa Sistem Informasi yang hobi ngulik otomasi
-              <strong>n8n</strong>, bot Discord, dan eksperimen web statis. <strong>PE-LAB</strong> adalah hub buat
-              ngumpulin web tools serba awalan <em>"Pe-"</em>, project skripsi, sampai web komunitas biar gampang
-              diakses dari satu pintu.
+              Halo, aku <strong>Fikri</strong> — mahasiswa Sistem Informasi yang hobi dengan otomasi
+              <strong>n8n</strong>, Discord bot, dan berbagai eksperimen web. <strong>PE-LAB</strong> adalah hub buat
+              ngumpulin web tools yang namanya berawalan <em>"Pe-"</em>. Ada juga project skripsi ku dan web untuk
+              komunitas.
             </p>
 
-            <!-- Focus / Stack Chips -->
-            <div class="hero-tags" aria-label="Fokus dan minat">
-              <span class="meta-pill">Sistem Informasi</span>
-              <span class="meta-pill">Web Experiments</span>
-              <span class="meta-pill">n8n &amp; Discord Bot</span>
-              <span class="meta-pill meta-pill--soft">Portofolio &amp; Garden · Soon</span>
-            </div>
-
-            <!-- Telemetry Stats Strip -->
+            <!-- Ringkasan Singkat & Interaktif -->
             <div class="hero-stats">
-              <div class="stat-chip">
-                <span class="stat-chip__val">08</span>
-                <span class="stat-chip__label">PE-Lab</span>
-              </div>
-              <div class="stat-chip">
-                <span class="stat-chip__val">02</span>
-                <span class="stat-chip__label">Skripsi &amp; Side</span>
-              </div>
-              <div class="stat-chip">
-                <span class="stat-chip__val">02</span>
-                <span class="stat-chip__label">Community</span>
-              </div>
+              <button type="button" class="stat-chip stat-chip--interactive" data-jump="all-projects"
+                title="Lihat semua project aktif">
+                <span class="stat-chip__val">12</span>
+                <span class="stat-chip__label">Active Projects</span>
+              </button>
+              <button type="button" class="stat-chip stat-chip--interactive" data-jump="coming-soon"
+                title="Intip project yang sedang dikerjakan">
+                <span class="stat-chip__val">01+</span>
+                <span class="stat-chip__label">In Orbit</span>
+              </button>
               <a href="https://github.com/fikrisalim-ra" target="_blank" rel="noopener noreferrer"
                 class="stat-chip stat-chip--link">
                 <span class="stat-chip__val">@fikrisalim-ra</span>
@@ -148,7 +133,8 @@
            CONTROL DOCK: FILTER KATEGORI + PENCARIAN + TOGGLE LAYOUT
            ================================================================== -->
       <section class="control-dock glass-panel reveal is-visible" aria-label="Filter dan pencarian web">
-        <div class="filter-pills" role="tablist" aria-label="Filter kategori project">
+        <div class="filter-pills" id="filter-pills" role="tablist" aria-label="Filter kategori project">
+          <span class="filter-indicator" id="filter-indicator" aria-hidden="true"></span>
           <button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-filter="all">
             Semua <span class="filter-pill__count">12</span>
           </button>
@@ -177,7 +163,8 @@
             </button>
           </label>
 
-          <div class="view-toggle" role="group" aria-label="Mode tampilan">
+          <div class="view-toggle" id="view-toggle" role="group" aria-label="Mode tampilan">
+            <span class="view-indicator" id="view-indicator" aria-hidden="true"></span>
             <button type="button" class="view-btn is-active" data-view="grid" aria-label="Tampilan Grid"
               title="Tampilan Grid">
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
@@ -221,268 +208,165 @@
 
         <div class="project-grid" data-view-container>
           <!-- PE-01: Personal Tierlist -->
-          <article class="project-card glass-panel" data-category="pe-lab"
+          <a href="https://fikrisalim-ra.github.io/Personal-Tierlist/" target="_blank" rel="noopener noreferrer"
+            class="project-card glass-panel" data-category="pe-lab"
             data-search="personal tierlist tier maker ranking pe-01">
-            <a href="https://fikrisalim-ra.github.io/Personal-Tierlist/" target="_blank" rel="noopener noreferrer"
-              class="project-card__link" aria-label="Buka Personal Tierlist">
-              <div class="project-card__thumb">
-                <img src="Thumbnail/Personal%20Tierlist.jpg" alt="Ikon Personal Tierlist" loading="lazy" />
-              </div>
-              <div class="project-card__body">
-                <div class="project-card__top">
-                  <span class="project-code">PE-01</span>
-                  <span class="project-tag">Tier Maker</span>
-                </div>
-                <h3 class="project-card__title">Personal Tierlist</h3>
-                <!-- Edit deskripsi manual di sini -->
-                <p class="project-card__desc">
-                  Susun dan rapihin tier list versi sendiri — cocok buat ranking karakter, game, atau hal random lainnya.
-                </p>
-              </div>
-            </a>
-            <div class="project-card__actions">
-              <button type="button" class="copy-btn" data-copy="https://fikrisalim-ra.github.io/Personal-Tierlist/"
-                aria-label="Salin link Personal Tierlist" title="Salin link">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="9" y="9" width="13" height="13" rx="2" />
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                </svg>
-              </button>
-              <span class="arrow-circle" aria-hidden="true">↗</span>
+            <div class="project-card__thumb">
+              <img src="Thumbnail/Personal%20Tierlist.jpg" alt="Ikon Personal Tierlist" loading="lazy" />
             </div>
-          </article>
+            <div class="project-card__body">
+              <div class="project-card__top">
+                <span class="project-code">PE-01</span>
+                <span class="project-tag">Tier Maker</span>
+              </div>
+              <h3 class="project-card__title">Personal Tierlist</h3>
+              <p class="project-card__desc">
+                Arsip dan dokumentasikan hal yang ingin kau abadikan dengan format Tierlist yang dipersonalisasi.
+              </p>
+            </div>
+            <span class="arrow-circle" aria-hidden="true">↗</span>
+          </a>
 
           <!-- PE-02: Penghitaman -->
-          <article class="project-card glass-panel" data-category="pe-lab"
-            data-search="penghitaman meme lab karakter pe-02">
-            <a href="https://fikrisalim-ra.github.io/Penghitaman/" target="_blank" rel="noopener noreferrer"
-              class="project-card__link" aria-label="Buka Penghitaman">
-              <div class="project-card__thumb project-card__thumb--top">
-                <img src="Thumbnail/Penghitaman.jpg" alt="Ikon Penghitaman" loading="lazy" />
-              </div>
-              <div class="project-card__body">
-                <div class="project-card__top">
-                  <span class="project-code">PE-02</span>
-                  <span class="project-tag">Meme Lab</span>
-                </div>
-                <h3 class="project-card__title">Penghitaman</h3>
-                <!-- Edit deskripsi manual di sini -->
-                <p class="project-card__desc">
-                  Eksperimen klasik penghitaman karakter. Simpel, instan, dan bikin tongkrongan langsung rame.
-                </p>
-              </div>
-            </a>
-            <div class="project-card__actions">
-              <button type="button" class="copy-btn" data-copy="https://fikrisalim-ra.github.io/Penghitaman/"
-                aria-label="Salin link Penghitaman" title="Salin link">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="9" y="9" width="13" height="13" rx="2" />
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                </svg>
-              </button>
-              <span class="arrow-circle" aria-hidden="true">↗</span>
+          <a href="https://fikrisalim-ra.github.io/Penghitaman/" target="_blank" rel="noopener noreferrer"
+            class="project-card glass-panel" data-category="pe-lab"
+            data-search="penghitaman meme lab karakter waifu pe-02">
+            <div class="project-card__thumb project-card__thumb--top">
+              <img src="Thumbnail/Penghitaman.jpg" alt="Ikon Penghitaman" loading="lazy" />
             </div>
-          </article>
+            <div class="project-card__body">
+              <div class="project-card__top">
+                <span class="project-code">PE-02</span>
+                <span class="project-tag">Meme Lab</span>
+              </div>
+              <h3 class="project-card__title">Penghitaman</h3>
+              <p class="project-card__desc">
+                Waifu mu hitam mas 😌
+              </p>
+            </div>
+            <span class="arrow-circle" aria-hidden="true">↗</span>
+          </a>
 
           <!-- PE-03: Penghapusan -->
-          <article class="project-card glass-panel" data-category="pe-lab"
-            data-search="penghapusan utility hapus background gambar pe-03">
-            <a href="https://fikrisalim-ra.github.io/Penghapusan/" target="_blank" rel="noopener noreferrer"
-              class="project-card__link" aria-label="Buka Penghapusan">
-              <div class="project-card__thumb">
-                <img src="Thumbnail/Penghapusan.png" alt="Ikon Penghapusan" loading="lazy" />
-              </div>
-              <div class="project-card__body">
-                <div class="project-card__top">
-                  <span class="project-code">PE-03</span>
-                  <span class="project-tag">Utility</span>
-                </div>
-                <h3 class="project-card__title">Penghapusan</h3>
-                <!-- Edit deskripsi manual di sini -->
-                <p class="project-card__desc">
-                  Alat bersih-bersih &amp; penghapusan cepat langsung dari browser tanpa ribet instal aplikasi.
-                </p>
-              </div>
-            </a>
-            <div class="project-card__actions">
-              <button type="button" class="copy-btn" data-copy="https://fikrisalim-ra.github.io/Penghapusan/"
-                aria-label="Salin link Penghapusan" title="Salin link">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="9" y="9" width="13" height="13" rx="2" />
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                </svg>
-              </button>
-              <span class="arrow-circle" aria-hidden="true">↗</span>
+          <a href="https://fikrisalim-ra.github.io/Penghapusan/" target="_blank" rel="noopener noreferrer"
+            class="project-card glass-panel" data-category="pe-lab"
+            data-search="penghapusan utility magic wand photoshop illustrator pe-03">
+            <div class="project-card__thumb">
+              <img src="Thumbnail/Penghapusan.png" alt="Ikon Penghapusan" loading="lazy" />
             </div>
-          </article>
+            <div class="project-card__body">
+              <div class="project-card__top">
+                <span class="project-code">PE-03</span>
+                <span class="project-tag">Utility</span>
+              </div>
+              <h3 class="project-card__title">Penghapusan</h3>
+              <p class="project-card__desc">
+                Basically magic wand di Photoshop tapi kalau butuh cepet dengan vibe Illustrator 🐟
+              </p>
+            </div>
+            <span class="arrow-circle" aria-hidden="true">↗</span>
+          </a>
 
           <!-- PE-04: Pemujian -->
-          <article class="project-card glass-panel" data-category="pe-lab"
-            data-search="pemujian good vibes pujian semangat pe-04">
-            <a href="https://fikrisalim-ra.github.io/Pemujian/" target="_blank" rel="noopener noreferrer"
-              class="project-card__link" aria-label="Buka Pemujian">
-              <div class="project-card__thumb project-card__thumb--pixel">
-                <img src="Thumbnail/Pemujian.png" alt="Ikon Pemujian" loading="lazy" />
-              </div>
-              <div class="project-card__body">
-                <div class="project-card__top">
-                  <span class="project-code">PE-04</span>
-                  <span class="project-tag project-tag--ruby">Good Vibes</span>
-                </div>
-                <h3 class="project-card__title">Pemujian</h3>
-                <!-- Edit deskripsi manual di sini -->
-                <p class="project-card__desc">
-                  Butuh validasi atau suntikan pujian mendadak? Mampir sini dulu biar mood balik naik.
-                </p>
-              </div>
-            </a>
-            <div class="project-card__actions">
-              <button type="button" class="copy-btn" data-copy="https://fikrisalim-ra.github.io/Pemujian/"
-                aria-label="Salin link Pemujian" title="Salin link">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="9" y="9" width="13" height="13" rx="2" />
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                </svg>
-              </button>
-              <span class="arrow-circle" aria-hidden="true">↗</span>
+          <a href="https://fikrisalim-ra.github.io/Pemujian/" target="_blank" rel="noopener noreferrer"
+            class="project-card glass-panel" data-category="pe-lab"
+            data-search="pemujian good vibes startorch academy pujian semangat pe-04">
+            <div class="project-card__thumb project-card__thumb--pixel">
+              <img src="Thumbnail/Pemujian.png" alt="Ikon Pemujian" loading="lazy" />
             </div>
-          </article>
+            <div class="project-card__body">
+              <div class="project-card__top">
+                <span class="project-code">PE-04</span>
+                <span class="project-tag project-tag--ruby">Good Vibes</span>
+              </div>
+              <h3 class="project-card__title">Pemujian</h3>
+              <p class="project-card__desc">
+                I love Startorch Academy 🥰 Jangan lupa istirahat yaa, kamu udah berjuang keras kok 😌
+              </p>
+            </div>
+            <span class="arrow-circle" aria-hidden="true">↗</span>
+          </a>
 
           <!-- PE-05: Pengukuran -->
-          <article class="project-card glass-panel" data-category="pe-lab"
-            data-search="pengukuran ukur tool eksperimen pe-05">
-            <a href="https://fikrisalim-ra.github.io/Pengukuran/" target="_blank" rel="noopener noreferrer"
-              class="project-card__link" aria-label="Buka Pengukuran">
-              <div class="project-card__thumb project-card__thumb--frosted">
-                <img src="Thumbnail/Pengukuran.png" alt="Ikon Pengukuran" loading="lazy" />
-              </div>
-              <div class="project-card__body">
-                <div class="project-card__top">
-                  <span class="project-code">PE-05</span>
-                  <span class="project-tag">PE-Lab</span>
-                </div>
-                <h3 class="project-card__title">Pengukuran</h3>
-                <!-- Edit deskripsi manual di sini -->
-                <p class="project-card__desc">
-                  Eksperimen web Pengukuran di PE-LAB — deskripsi menyusul (edit manual di sini).
-                </p>
-              </div>
-            </a>
-            <div class="project-card__actions">
-              <button type="button" class="copy-btn" data-copy="https://fikrisalim-ra.github.io/Pengukuran/"
-                aria-label="Salin link Pengukuran" title="Salin link">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="9" y="9" width="13" height="13" rx="2" />
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                </svg>
-              </button>
-              <span class="arrow-circle" aria-hidden="true">↗</span>
+          <a href="https://fikrisalim-ra.github.io/Pengukuran/" target="_blank" rel="noopener noreferrer"
+            class="project-card glass-panel" data-category="pe-lab"
+            data-search="pengukuran osu mania stamina benchmark replay ln pe-05">
+            <div class="project-card__thumb project-card__thumb--contain">
+              <img src="Thumbnail/Pengukuran.png" alt="Ikon Pengukuran" loading="lazy" />
             </div>
-          </article>
+            <div class="project-card__body">
+              <div class="project-card__top">
+                <span class="project-code">PE-05</span>
+                <span class="project-tag">osu!mania</span>
+              </div>
+              <h3 class="project-card__title">Pengukuran</h3>
+              <p class="project-card__desc">
+                For Osu! Mania player, benchmark stamina mu di sini + analisis skor mu dengan replay
+              </p>
+            </div>
+            <span class="arrow-circle" aria-hidden="true">↗</span>
+          </a>
 
           <!-- PE-06: Pede-ef -->
-          <article class="project-card glass-panel" data-category="pe-lab"
+          <a href="https://fikrisalim-ra.github.io/Pede-ef/" target="_blank" rel="noopener noreferrer"
+            class="project-card glass-panel" data-category="pe-lab"
             data-search="pede-ef pdf dokumen tool utility pe-06">
-            <a href="https://fikrisalim-ra.github.io/Pede-ef/" target="_blank" rel="noopener noreferrer"
-              class="project-card__link" aria-label="Buka Pede-ef">
-              <div class="project-card__thumb">
-                <img src="Thumbnail/pede-ef.svg" alt="Ikon Pede-ef" loading="lazy" />
-              </div>
-              <div class="project-card__body">
-                <div class="project-card__top">
-                  <span class="project-code">PE-06</span>
-                  <span class="project-tag project-tag--ruby">PDF Tool</span>
-                </div>
-                <h3 class="project-card__title">Pede-ef</h3>
-                <!-- Edit deskripsi manual di sini -->
-                <p class="project-card__desc">
-                  Eksperimen web olah PDF di PE-LAB — deskripsi menyusul (edit manual di sini).
-                </p>
-              </div>
-            </a>
-            <div class="project-card__actions">
-              <button type="button" class="copy-btn" data-copy="https://fikrisalim-ra.github.io/Pede-ef/"
-                aria-label="Salin link Pede-ef" title="Salin link">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="9" y="9" width="13" height="13" rx="2" />
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                </svg>
-              </button>
-              <span class="arrow-circle" aria-hidden="true">↗</span>
+            <div class="project-card__thumb">
+              <img src="Thumbnail/pede-ef.svg" alt="Ikon Pede-ef" loading="lazy" />
             </div>
-          </article>
+            <div class="project-card__body">
+              <div class="project-card__top">
+                <span class="project-code">PE-06</span>
+                <span class="project-tag project-tag--ruby">PDF Tool</span>
+              </div>
+              <h3 class="project-card__title">Pede-ef</h3>
+              <p class="project-card__desc">
+                I Love PDF, dan ini versi lebih personalized aja 🐟
+              </p>
+            </div>
+            <span class="arrow-circle" aria-hidden="true">↗</span>
+          </a>
 
           <!-- PE-07: Penelaah -->
-          <article class="project-card glass-panel" data-category="pe-lab"
-            data-search="penelaah analisis catur chess review pe-07">
-            <a href="https://fikrisalim-ra.github.io/Penelaah/" target="_blank" rel="noopener noreferrer"
-              class="project-card__link" aria-label="Buka Penelaah">
-              <div class="project-card__thumb">
-                <img src="Thumbnail/penelaah.png" alt="Ikon Penelaah" loading="lazy" />
-              </div>
-              <div class="project-card__body">
-                <div class="project-card__top">
-                  <span class="project-code">PE-07</span>
-                  <span class="project-tag project-tag--emerald">Analysis</span>
-                </div>
-                <h3 class="project-card__title">Penelaah</h3>
-                <!-- Edit deskripsi manual di sini -->
-                <p class="project-card__desc">
-                  Eksperimen web Penelaah di PE-LAB — deskripsi menyusul (edit manual di sini).
-                </p>
-              </div>
-            </a>
-            <div class="project-card__actions">
-              <button type="button" class="copy-btn" data-copy="https://fikrisalim-ra.github.io/Penelaah/"
-                aria-label="Salin link Penelaah" title="Salin link">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="9" y="9" width="13" height="13" rx="2" />
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                </svg>
-              </button>
-              <span class="arrow-circle" aria-hidden="true">↗</span>
+          <a href="https://fikrisalim-ra.github.io/Penelaah/" target="_blank" rel="noopener noreferrer"
+            class="project-card glass-panel" data-category="pe-lab"
+            data-search="penelaah analisis catur chess stockfish wasm review pe-07">
+            <div class="project-card__thumb">
+              <img src="Thumbnail/penelaah.png" alt="Ikon Penelaah" loading="lazy" />
             </div>
-          </article>
+            <div class="project-card__body">
+              <div class="project-card__top">
+                <span class="project-code">PE-07</span>
+                <span class="project-tag project-tag--emerald">Analysis</span>
+              </div>
+              <h3 class="project-card__title">Penelaah</h3>
+              <p class="project-card__desc">
+                Analisis di chess.com perlu jadi member diamond? Di sini free pake Stockfish 19 WASM
+                jalan secara lokal
+              </p>
+            </div>
+            <span class="arrow-circle" aria-hidden="true">↗</span>
+          </a>
 
           <!-- PE-08: Peringatan -->
-          <article class="project-card glass-panel" data-category="pe-lab"
-            data-search="peringatan alert warning reminder pe-08">
-            <a href="https://fikrisalim-ra.github.io/Peringatan/" target="_blank" rel="noopener noreferrer"
-              class="project-card__link" aria-label="Buka Peringatan">
-              <div class="project-card__thumb">
-                <img src="Thumbnail/peringatan.svg" alt="Ikon Peringatan" loading="lazy" />
-              </div>
-              <div class="project-card__body">
-                <div class="project-card__top">
-                  <span class="project-code">PE-08</span>
-                  <span class="project-tag project-tag--gold">Alert</span>
-                </div>
-                <h3 class="project-card__title">Peringatan</h3>
-                <!-- Edit deskripsi manual di sini -->
-                <p class="project-card__desc">
-                  Eksperimen web Peringatan di PE-LAB — deskripsi menyusul (edit manual di sini).
-                </p>
-              </div>
-            </a>
-            <div class="project-card__actions">
-              <button type="button" class="copy-btn" data-copy="https://fikrisalim-ra.github.io/Peringatan/"
-                aria-label="Salin link Peringatan" title="Salin link">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="9" y="9" width="13" height="13" rx="2" />
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                </svg>
-              </button>
-              <span class="arrow-circle" aria-hidden="true">↗</span>
+          <a href="https://fikrisalim-ra.github.io/Peringatan/" target="_blank" rel="noopener noreferrer"
+            class="project-card glass-panel" data-category="pe-lab"
+            data-search="peringatan alert alerta warning reminder pe-08">
+            <div class="project-card__thumb">
+              <img src="Thumbnail/peringatan.svg" alt="Ikon Peringatan" loading="lazy" />
             </div>
-          </article>
+            <div class="project-card__body">
+              <div class="project-card__top">
+                <span class="project-code">PE-08</span>
+                <span class="project-tag project-tag--gold">Alert</span>
+              </div>
+              <h3 class="project-card__title">Peringatan</h3>
+              <p class="project-card__desc">
+                Alerta, bahaya uy. Aduh takutnyeee 😨
+              </p>
+            </div>
+            <span class="arrow-circle" aria-hidden="true">↗</span>
+          </a>
         </div>
 
         <!-- Coming Soon Slot inside PE-LAB -->
@@ -502,7 +386,7 @@
               </div>
               <h3 class="coming-card__title">Eksperimen "Pe-" Selanjutnya...</h3>
               <p class="coming-card__desc">
-                Masih diracik sambil nyeruput teh bareng Prof. Mornye. Klik kartu ini buat intip catatan lab!
+                Masih progress sambil nyeruput teh bareng ayang Prof. Mornye 🍵. Klik buat liat log-nya.
               </p>
             </div>
 
@@ -531,70 +415,45 @@
 
         <div class="project-grid" data-view-container>
           <!-- N.A.N.A (Skripsi Project) -->
-          <article class="project-card project-card--featured glass-panel" data-category="side"
+          <a href="https://fikrisalim-ra.github.io/N.A.N.A/" target="_blank" rel="noopener noreferrer"
+            class="project-card project-card--featured glass-panel" data-category="side"
             data-search="n.a.n.a nana skripsi voice channel discord n8n monitoring">
-            <a href="https://fikrisalim-ra.github.io/N.A.N.A/" target="_blank" rel="noopener noreferrer"
-              class="project-card__link" aria-label="Buka N.A.N.A">
-              <div class="project-card__thumb project-card__thumb--light">
-                <img src="Thumbnail/NANA.jpg" alt="Ikon N.A.N.A" loading="lazy" />
-              </div>
-              <div class="project-card__body">
-                <div class="project-card__top">
-                  <span class="project-code project-code--lavender">THESIS</span>
-                  <span class="project-tag project-tag--accent">Project Skripsi</span>
-                </div>
-                <h3 class="project-card__title">N.A.N.A</h3>
-                <!-- Edit deskripsi manual di sini -->
-                <p class="project-card__desc">
-                  Web dashboard &amp; sistem monitoring durasi sesi voice channel Discord berbasis n8n — project skripsi.
-                </p>
-              </div>
-            </a>
-            <div class="project-card__actions">
-              <button type="button" class="copy-btn" data-copy="https://fikrisalim-ra.github.io/N.A.N.A/"
-                aria-label="Salin link N.A.N.A" title="Salin link">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="9" y="9" width="13" height="13" rx="2" />
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                </svg>
-              </button>
-              <span class="arrow-circle" aria-hidden="true">↗</span>
+            <div class="project-card__thumb project-card__thumb--light">
+              <img src="Thumbnail/NANA.jpg" alt="Ikon N.A.N.A" loading="lazy" />
             </div>
-          </article>
+            <div class="project-card__body">
+              <div class="project-card__top">
+                <span class="project-code project-code--lavender">THESIS</span>
+                <span class="project-tag project-tag--accent">Project Skripsi</span>
+              </div>
+              <h3 class="project-card__title">N.A.N.A</h3>
+              <p class="project-card__desc">
+                Web dashboard &amp; sistem monitoring durasi sesi voice channel Discord berbasis n8n — project
+                skripsi.
+              </p>
+            </div>
+            <span class="arrow-circle" aria-hidden="true">↗</span>
+          </a>
 
           <!-- KTP Discord -->
-          <article class="project-card glass-panel" data-category="side"
-            data-search="ktp discord kartu identitas generator side project">
-            <a href="https://fikrisalim-ra.github.io/KTP-Discord/" target="_blank" rel="noopener noreferrer"
-              class="project-card__link" aria-label="Buka KTP Discord">
-              <div class="project-card__thumb project-card__thumb--discord">
-                <img src="Thumbnail/ktp%20discord.png" alt="Ikon KTP Discord" loading="lazy" />
-              </div>
-              <div class="project-card__body">
-                <div class="project-card__top">
-                  <span class="project-code project-code--lavender">SIDE</span>
-                  <span class="project-tag project-tag--discord">Discord Tool</span>
-                </div>
-                <h3 class="project-card__title">KTP Discord</h3>
-                <!-- Edit deskripsi manual di sini -->
-                <p class="project-card__desc">
-                  Project terpisah di luar PE-LAB buat bikin kartu KTP ala Discord — deskripsi menyusul (edit manual).
-                </p>
-              </div>
-            </a>
-            <div class="project-card__actions">
-              <button type="button" class="copy-btn" data-copy="https://fikrisalim-ra.github.io/KTP-Discord/"
-                aria-label="Salin link KTP Discord" title="Salin link">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="9" y="9" width="13" height="13" rx="2" />
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                </svg>
-              </button>
-              <span class="arrow-circle" aria-hidden="true">↗</span>
+          <a href="https://fikrisalim-ra.github.io/KTP-Discord/" target="_blank" rel="noopener noreferrer"
+            class="project-card glass-panel" data-category="side"
+            data-search="ktp discord kartu identitas webhook n8n side project">
+            <div class="project-card__thumb project-card__thumb--discord">
+              <img src="Thumbnail/ktp%20discord.png" alt="Ikon KTP Discord" loading="lazy" />
             </div>
-          </article>
+            <div class="project-card__body">
+              <div class="project-card__top">
+                <span class="project-code project-code--lavender">SIDE</span>
+                <span class="project-tag project-tag--discord">Discord Tool</span>
+              </div>
+              <h3 class="project-card__title">KTP Discord</h3>
+              <p class="project-card__desc">
+                Web praktik sederhana bagaiamana n8n dan web dapat berkomunisi via webhook
+              </p>
+            </div>
+            <span class="arrow-circle" aria-hidden="true">↗</span>
+          </a>
         </div>
       </section>
 
@@ -613,75 +472,49 @@
 
         <div class="project-grid" data-view-container>
           <!-- Ruminity -->
-          <article class="project-card glass-panel" data-category="community"
-            data-search="ruminity community web komunitas">
-            <a href="https://fikrisalim-ra.github.io/Ruminity/" target="_blank" rel="noopener noreferrer"
-              class="project-card__link" aria-label="Buka Ruminity">
-              <div class="project-card__thumb">
-                <img src="Thumbnail/Ruminity.png" alt="Ikon Ruminity" loading="lazy" />
-              </div>
-              <div class="project-card__body">
-                <div class="project-card__top">
-                  <span class="project-code project-code--emerald">COMM-01</span>
-                  <span class="project-tag project-tag--emerald">Community Web</span>
-                </div>
-                <h3 class="project-card__title">Ruminity</h3>
-                <!-- Edit deskripsi manual di sini -->
-                <p class="project-card__desc">
-                  Web komunitas Ruminity — deskripsi menyusul (edit manual di sini).
-                </p>
-              </div>
-            </a>
-            <div class="project-card__actions">
-              <button type="button" class="copy-btn" data-copy="https://fikrisalim-ra.github.io/Ruminity/"
-                aria-label="Salin link Ruminity" title="Salin link">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="9" y="9" width="13" height="13" rx="2" />
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                </svg>
-              </button>
-              <span class="arrow-circle" aria-hidden="true">↗</span>
+          <a href="https://fikrisalim-ra.github.io/Ruminity/" target="_blank" rel="noopener noreferrer"
+            class="project-card glass-panel" data-category="community"
+            data-search="ruminity community web komunitas minecraft mabar">
+            <div class="project-card__thumb">
+              <img src="Thumbnail/Ruminity.png" alt="Ikon Ruminity" loading="lazy" />
             </div>
-          </article>
+            <div class="project-card__body">
+              <div class="project-card__top">
+                <span class="project-code project-code--emerald">COMM-01</span>
+                <span class="project-tag project-tag--emerald">Community Web</span>
+              </div>
+              <h3 class="project-card__title">Ruminity</h3>
+              <p class="project-card__desc">
+                Komunitas mabar, have fun, dan random chat seputar Minecraft dengan gameplay casual maupun try hard.
+              </p>
+            </div>
+            <span class="arrow-circle" aria-hidden="true">↗</span>
+          </a>
 
           <!-- Arsene -->
-          <article class="project-card glass-panel" data-category="community"
-            data-search="arsene community web komunitas">
-            <a href="https://fikrisalim-ra.github.io/Arsene/" target="_blank" rel="noopener noreferrer"
-              class="project-card__link" aria-label="Buka Arsene">
-              <div class="project-card__thumb project-card__thumb--top">
-                <img src="Thumbnail/arsene.jpg" alt="Ikon Arsene" loading="lazy" />
-              </div>
-              <div class="project-card__body">
-                <div class="project-card__top">
-                  <span class="project-code project-code--emerald">COMM-02</span>
-                  <span class="project-tag project-tag--emerald">Community Web</span>
-                </div>
-                <h3 class="project-card__title">Arsene</h3>
-                <!-- Edit deskripsi manual di sini -->
-                <p class="project-card__desc">
-                  Web komunitas Arsene — deskripsi menyusul (edit manual di sini).
-                </p>
-              </div>
-            </a>
-            <div class="project-card__actions">
-              <button type="button" class="copy-btn" data-copy="https://fikrisalim-ra.github.io/Arsene/"
-                aria-label="Salin link Arsene" title="Salin link">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="9" y="9" width="13" height="13" rx="2" />
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                </svg>
-              </button>
-              <span class="arrow-circle" aria-hidden="true">↗</span>
+          <a href="https://fikrisalim-ra.github.io/Arsene/" target="_blank" rel="noopener noreferrer"
+            class="project-card glass-panel" data-category="community"
+            data-search="arsene community web komunitas persona pemujian">
+            <div class="project-card__thumb project-card__thumb--top">
+              <img src="Thumbnail/arsene.jpg" alt="Ikon Arsene" loading="lazy" />
             </div>
-          </article>
+            <div class="project-card__body">
+              <div class="project-card__top">
+                <span class="project-code project-code--emerald">COMM-02</span>
+                <span class="project-tag project-tag--emerald">Community Web</span>
+              </div>
+              <h3 class="project-card__title">Arsene</h3>
+              <p class="project-card__desc">
+                Iseng buat web yang isinya pure muji Arsene dengan theme Persona. Awal mula web Pemujian lahir
+              </p>
+            </div>
+            <span class="arrow-circle" aria-hidden="true">↗</span>
+          </a>
         </div>
       </section>
 
       <!-- ==================================================================
-           EPILOGUE: MORNYE'S IDEAL (DIPINDAH KE BAWAH)
+           EPILOGUE: MORNYE'S IDEAL
            ================================================================== -->
       <section class="ideal-card glass-panel reveal" id="mornye-ideal" aria-label="Voice Line Ideal Professor Mornye">
         <div class="ideal-card__bg-sigil" aria-hidden="true">
@@ -757,31 +590,32 @@
           </div>
         </div>
 
-        <!-- Script / Transcript -->
+        <!-- Script / Transcript (klik paragraf untuk lompat ke bagian audionya) -->
         <blockquote class="ideal-quote" id="ideal-quote">
-          <p class="ideal-quote__line" data-start="0" data-end="0.34">
+          <p class="ideal-quote__line" data-start="0" data-end="0.34" title="Klik untuk putar dari bagian ini">
             "Long before humanity was born, the stars were already there. When we gaze up at their radiance, we're
             seeing only a fragment of time, cast across the depths of the universe.
           </p>
-          <p class="ideal-quote__line" data-start="0.34" data-end="0.78">
+          <p class="ideal-quote__line" data-start="0.34" data-end="0.78" title="Klik untuk putar dari bagian ini">
             Yet, small as we may be, we dare to dream of crossing that vast gulf of space. With our fleeting forms, we
             challenge that ancient silence. We will prove that the beyond is not unreachable, and that one day, we will
             touch the stellar seas ourselves.
           </p>
-          <p class="ideal-quote__line ideal-quote__line--closing" data-start="0.78" data-end="1.01">
+          <p class="ideal-quote__line ideal-quote__line--closing" data-start="0.78" data-end="1.01"
+            title="Klik untuk putar dari bagian ini">
             That is the future I wish to reach... together, with everyone."
           </p>
         </blockquote>
       </section>
 
       <!-- ==================================================================
-           FOOTER: GITHUB BANNER (CROWNED WITH STARSTACK) & CREDITS
+           FOOTER: GITHUB BANNER (STARSTACK TILTED LIKE MORNYE) & CREDITS
            ================================================================== -->
       <footer class="footer-section reveal">
         <a href="https://github.com/fikrisalim-ra" target="_blank" rel="noopener noreferrer"
           class="github-banner glass-panel">
           <div class="github-banner__left">
-            <!-- Starstack melayang elegan di atas ikon GitHub -->
+            <!-- Starstack miring dari kiri di atas ikon GitHub, persis seperti Mornye -->
             <div class="github-banner__icon-wrap">
               <img src="Mornye/Starstack.avif" alt="" class="github-banner__starstack" aria-hidden="true" />
               <div class="github-banner__icon" aria-hidden="true">
@@ -793,7 +627,7 @@
             </div>
             <div>
               <div class="github-banner__title">github.com/fikrisalim-ra</div>
-              <div class="github-banner__sub">Intip semua repo, kode eksperimen, dan update terbaru di GitHub</div>
+              <div class="github-banner__sub">Kita saling buka koneksi di sini 😌</div>
             </div>
           </div>
           <span class="arrow-circle" aria-hidden="true">↗</span>
@@ -804,14 +638,25 @@
             aria-hidden="true" />
           <span>PE-LAB · Curated by Fikri</span>
           <span class="divider">✦</span>
-          <span>Stellar Theme: Professor Mornye</span>
+          <span>Al-'Ilmu Qabla kulli syay'in · Knowledge before all else.</span>
         </div>
       </footer>
     </main>
   </div>
 
-  <!-- Global Subtle Toast Notification (Copy Link Feedback) -->
-  <div class="copy-toast" id="copy-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <!-- Subtle Back-to-Top Floating Button -->
+  <button type="button" class="back-top-btn" id="back-top-btn" aria-label="Kembali ke atas" title="Kembali ke atas">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15" />
+    </svg>
+  </button>
+
+  <!-- Compact Professor Mornye Stellar Reticle Cursor (Desktop Mouse Only) -->
+  <div class="mornye-cursor-ring" id="cursor-ring" aria-hidden="true">
+    <span class="mornye-cursor-ring__orbit"></span>
+  </div>
+  <div class="mornye-cursor-core" id="cursor-core" aria-hidden="true"></div>
 
   <script src="script.js"></script>
 </body>
