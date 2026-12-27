@@ -1235,6 +1235,27 @@ button {
   color: #C4CBFF;
 }
 
+/* Subtle PC-Best hint pill shown only on mobile / touch screens */
+.pc-only-pill {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(223, 200, 150, 0.12);
+  border: 1px solid rgba(223, 200, 150, 0.32);
+  color: var(--gold);
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+  .pc-only-pill {
+    display: inline-flex;
+  }
+}
+
 .project-card__title {
   font-family: var(--font-display);
   font-size: 16.5px;
@@ -1626,6 +1647,8 @@ button {
 }
 
 .voice-progress__fill {
+  position: relative;
+  z-index: 1;
   height: 100%;
   width: 0%;
   border-radius: 999px;
@@ -1633,10 +1656,30 @@ button {
   transition: width 0.08s linear;
 }
 
+/* Subtle chapter ticks marking Mornye Ideal paragraph boundaries (14s, 29s, 45.5s) */
+.voice-progress__markers {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.voice-marker {
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  width: 2px;
+  border-radius: 999px;
+  background: rgba(241, 244, 255, 0.58);
+  box-shadow: 0 0 6px rgba(110, 192, 255, 0.8);
+  transform: translateX(-50%);
+}
+
 .voice-progress__thumb {
   position: absolute;
   top: 50%;
   left: 0%;
+  z-index: 3;
   width: 12px;
   height: 12px;
   border-radius: 50%;
@@ -1909,11 +1952,211 @@ button {
 }
 
 /* ==========================================================================
+   Mobile PC-Recommended Advisory Modal
+   ========================================================================== */
+
+.pc-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.pc-modal[hidden] {
+  display: none;
+}
+
+.pc-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 7, 15, 0.76);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: modalFadeIn 0.22s ease both;
+}
+
+.pc-modal__card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 400px;
+  border-radius: var(--radius-xl);
+  padding: 24px 22px 22px;
+  background: linear-gradient(155deg, rgba(20, 25, 48, 0.96), rgba(11, 14, 28, 0.96));
+  border-color: rgba(110, 192, 255, 0.28);
+  box-shadow: 0 28px 64px -16px rgba(0, 0, 0, 0.88), 0 0 36px -14px rgba(110, 192, 255, 0.35);
+  animation: modalPopIn 0.28s var(--ease-out) both;
+}
+
+.pc-modal__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(197, 206, 240, 0.14);
+  transition: color 0.2s, background 0.2s, border-color 0.2s;
+}
+
+.pc-modal__close:hover,
+.pc-modal__close:focus-visible {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(197, 206, 240, 0.32);
+  outline: none;
+}
+
+.pc-modal__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  border: 1px solid rgba(223, 200, 150, 0.34);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.pc-modal__project {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 14px;
+}
+
+.pc-modal__thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #0B0E1A;
+  border: 1px solid rgba(197, 206, 240, 0.2);
+}
+
+.pc-modal__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pc-modal__thumb.is-contain {
+  padding: 6px;
+}
+
+.pc-modal__thumb.is-contain img {
+  object-fit: contain;
+}
+
+.pc-modal__kicker {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--sapphire);
+  margin-bottom: 2px;
+}
+
+.pc-modal__title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.pc-modal__desc {
+  font-size: 13.8px;
+  line-height: 1.62;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+.pc-modal__check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  cursor: pointer;
+  margin-bottom: 18px;
+  user-select: none;
+}
+
+.pc-modal__check input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--sapphire);
+}
+
+.pc-modal__actions {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 10px;
+}
+
+.pc-modal__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: transform 0.2s var(--ease-out), background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.pc-modal__btn--ghost {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(197, 206, 240, 0.16);
+  color: var(--text-secondary);
+}
+
+.pc-modal__btn--ghost:hover,
+.pc-modal__btn--ghost:focus-visible {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.1);
+  outline: none;
+}
+
+.pc-modal__btn--primary {
+  background: linear-gradient(135deg, rgba(110, 192, 255, 0.26), rgba(169, 146, 246, 0.3));
+  border: 1px solid rgba(110, 192, 255, 0.56);
+  color: #FFFFFF;
+  box-shadow: 0 8px 22px -8px rgba(110, 192, 255, 0.55);
+}
+
+.pc-modal__btn--primary:hover,
+.pc-modal__btn--primary:focus-visible {
+  transform: translateY(-1px);
+  border-color: rgba(110, 192, 255, 0.85);
+  box-shadow: 0 10px 26px -6px rgba(110, 192, 255, 0.7);
+  outline: none;
+}
+
+/* ==========================================================================
    Compact Professor Mornye Stellar Reticle Cursor (Desktop Mouse Only)
    ========================================================================== */
 
 .mornye-cursor-core,
-.mornye-cursor-ring {
+.mornye-cursor-ring,
+.cursor-ripple {
   display: none;
 }
 
@@ -1922,11 +2165,13 @@ button {
   body.has-custom-cursor a,
   body.has-custom-cursor button,
   body.has-custom-cursor [role="slider"],
-  body.has-custom-cursor .ideal-quote__line {
+  body.has-custom-cursor .ideal-quote__line,
+  body.has-custom-cursor .pc-modal__check {
     cursor: none !important;
   }
 
-  body.has-custom-cursor input,
+  body.has-custom-cursor input[type="search"],
+  body.has-custom-cursor input[type="text"],
   body.has-custom-cursor textarea {
     cursor: text !important;
   }
@@ -1943,32 +2188,73 @@ button {
     will-change: transform, opacity;
   }
 
-  /* Instant-tracking 7px sapphire-starlight crystal diamond core */
+  /* Instant-tracking crystal diamond core -> morphs into hollow lock-on diamond on hover */
   .mornye-cursor-core {
-    width: 7px;
-    height: 7px;
-    margin-left: -3.5px;
-    margin-top: -3.5px;
+    width: 14px;
+    height: 14px;
+    margin-left: -7px;
+    margin-top: -7px;
+    transition: opacity 0.18s ease;
+  }
+
+  .mornye-cursor-core::before {
+    content: '';
+    position: absolute;
+    inset: 3.5px;
     border-radius: 1.5px;
     background: #FFFFFF;
+    border: 1.5px solid transparent;
     box-shadow:
       0 0 8px rgba(110, 192, 255, 0.95),
       0 0 16px rgba(110, 192, 255, 0.45);
-    transition: opacity 0.18s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    transform: rotate(45deg) scale(1);
+    transition:
+      transform 0.24s var(--ease-out),
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  /* Pinpoint center dot visible during hover lock-on for crisp click accuracy */
+  .mornye-cursor-core::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 3px;
+    height: 3px;
+    margin-left: -1.5px;
+    margin-top: -1.5px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    opacity: 0;
+    transform: scale(0.4);
+    transition: opacity 0.2s ease, transform 0.24s var(--ease-out);
   }
 
   .mornye-cursor-core.is-visible {
     opacity: 1;
   }
 
-  .mornye-cursor-core.is-hover {
-    background: #FFD6E2;
+  .mornye-cursor-core.is-hover::before {
+    background: rgba(240, 90, 132, 0.14);
+    border-color: #FFFFFF;
+    transform: rotate(135deg) scale(1.65);
     box-shadow:
-      0 0 10px rgba(240, 90, 132, 0.95),
-      0 0 18px rgba(110, 192, 255, 0.65);
+      0 0 12px rgba(240, 90, 132, 0.95),
+      0 0 22px rgba(110, 192, 255, 0.55);
   }
 
-  /* Compact 24px delicate orbital ring with twin Mornye crystal nodes */
+  .mornye-cursor-core.is-hover::after {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .mornye-cursor-core.is-pressed::before {
+    transform: rotate(135deg) scale(1.15);
+  }
+
+  /* Compact 24px orbital ring -> expands cleanly to ~40px dashed rose-ruby reticle on hover */
   .mornye-cursor-ring {
     width: 24px;
     height: 24px;
@@ -1993,6 +2279,7 @@ button {
     transition:
       transform 0.26s var(--ease-out),
       border-color 0.22s ease,
+      border-style 0.2s ease,
       background-color 0.22s ease,
       box-shadow 0.22s ease;
   }
@@ -2004,6 +2291,7 @@ button {
     width: 3px;
     height: 3px;
     border-radius: 50%;
+    transition: transform 0.22s var(--ease-out);
   }
 
   .mornye-cursor-ring__orbit::before {
@@ -2023,23 +2311,49 @@ button {
   }
 
   .mornye-cursor-ring.is-hover .mornye-cursor-ring__orbit {
-    transform: scale(1.42);
-    border-color: rgba(240, 90, 132, 0.72);
-    background-color: rgba(110, 192, 255, 0.07);
-    box-shadow: 0 0 16px -2px rgba(240, 90, 132, 0.45);
+    transform: scale(1.7);
+    border: 1.5px dashed rgba(255, 107, 152, 0.86);
+    background-color: rgba(240, 90, 132, 0.09);
+    box-shadow:
+      0 0 18px -2px rgba(240, 90, 132, 0.52),
+      inset 0 0 12px -4px rgba(110, 192, 255, 0.35);
+    animation-duration: 4.5s;
+  }
+
+  .mornye-cursor-ring.is-hover .mornye-cursor-ring__orbit::before,
+  .mornye-cursor-ring.is-hover .mornye-cursor-ring__orbit::after {
+    transform: translateX(-50%) scale(1.25);
   }
 
   .mornye-cursor-ring.is-pressed .mornye-cursor-ring__orbit {
-    transform: scale(0.84);
+    transform: scale(0.8);
   }
 
   .mornye-cursor-ring.is-hover.is-pressed .mornye-cursor-ring__orbit {
-    transform: scale(1.16);
+    transform: scale(1.3);
   }
 
   .mornye-cursor-core.is-hidden,
   .mornye-cursor-ring.is-hidden {
     opacity: 0 !important;
+  }
+
+  /* Crisp starlight ripple on mouse click */
+  .cursor-ripple {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 34px;
+    height: 34px;
+    margin-left: -17px;
+    margin-top: -17px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(110, 192, 255, 0.78);
+    box-shadow: 0 0 12px rgba(240, 90, 132, 0.45);
+    pointer-events: none;
+    z-index: 9998;
+    animation: cursorRipple 0.38s var(--ease-out) forwards;
   }
 }
 
@@ -2123,6 +2437,33 @@ button {
   100% {
     box-shadow: 0 0 0 18px rgba(223, 200, 150, 0);
     border-color: rgba(223, 200, 150, 0.32);
+  }
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cursorRipple {
+  from {
+    opacity: 0.85;
+    transform: translate3d(var(--rx), var(--ry), 0) scale(0.35);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(var(--rx), var(--ry), 0) scale(1.45);
   }
 }
 

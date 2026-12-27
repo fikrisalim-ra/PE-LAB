@@ -748,6 +748,7 @@
   const timeEl = document.getElementById('voice-time');
   const progressBar = document.getElementById('voice-progress');
   const progressFill = document.getElementById('voice-progress-fill');
+  const progressMarkers = document.getElementById('voice-progress-markers');
   const progressThumb = document.getElementById('voice-progress-thumb');
   const quoteBox = document.getElementById('ideal-quote');
   const quoteLines = quoteBox ? Array.from(quoteBox.querySelectorAll('.ideal-quote__line')) : [];
@@ -759,7 +760,24 @@
     return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
   }
 
-  function updateQuoteHighlight(ratio, isActivePlayback) {
+  // Render subtle chapter ticks on timeline at paragraph boundaries (14s, 29s, 45.5s)
+  let markersRendered = false;
+  function renderTimelineMarkers(duration) {
+    if (markersRendered || !progressMarkers || !Number.isFinite(duration) || duration <= 0) return;
+    progressMarkers.innerHTML = '';
+    quoteLines.forEach((line) => {
+      const startSec = parseFloat(line.dataset.startSec || '0');
+      if (startSec > 0 && startSec < duration) {
+        const tick = document.createElement('span');
+        tick.className = 'voice-marker';
+        tick.style.left = `${(startSec / duration) * 100}%`;
+        progressMarkers.appendChild(tick);
+      }
+    });
+    markersRendered = true;
+  }
+
+  function updateQuoteHighlight(currentSec, isActivePlayback) {
     if (!quoteBox || quoteLines.length === 0) return;
 
     if (!isActivePlayback) {
@@ -770,9 +788,9 @@
 
     quoteBox.classList.add('is-tracking');
     quoteLines.forEach((line) => {
-      const start = parseFloat(line.dataset.start || '0');
-      const end = parseFloat(line.dataset.end || '1');
-      const active = ratio >= start && ratio < end;
+      const startSec = parseFloat(line.dataset.startSec || '0');
+      const endSec = parseFloat(line.dataset.endSec || '9999');
+      const active = currentSec >= startSec && currentSec < endSec;
       line.classList.toggle('is-active', active);
     });
   }
@@ -784,6 +802,7 @@
     const ratio = duration > 0 ? Math.min(1, Math.max(0, current / duration)) : 0;
     const pct = ratio * 100;
 
+    if (duration > 0) renderTimelineMarkers(duration);
     if (progressFill) progressFill.style.width = `${pct}%`;
     if (progressThumb) progressThumb.style.left = `${pct}%`;
     if (progressBar) progressBar.setAttribute('aria-valuenow', String(Math.round(pct)));
@@ -791,7 +810,7 @@
     if (miniVoiceBtn) miniVoiceBtn.style.setProperty('--voice-pct', `${pct.toFixed(1)}%`);
 
     const isPlaying = !audio.paused && !audio.ended;
-    updateQuoteHighlight(ratio, isPlaying || (current > 0 && !audio.ended));
+    updateQuoteHighlight(current, isPlaying || (current > 0 && !audio.ended));
   }
 
   function setPlayingState(playing) {
@@ -831,12 +850,12 @@
   }
 
   if (audio && playBtn) {
-    let pendingSeekRatio = null;
+    let pendingSeekSec = null;
 
     audio.addEventListener('loadedmetadata', () => {
-      if (pendingSeekRatio !== null && Number.isFinite(audio.duration) && audio.duration > 0) {
-        audio.currentTime = pendingSeekRatio * audio.duration;
-        pendingSeekRatio = null;
+      if (pendingSeekSec !== null && Number.isFinite(audio.duration) && audio.duration > 0) {
+        audio.currentTime = Math.min(audio.duration, pendingSeekSec);
+        pendingSeekSec = null;
       }
       syncPlayerUI();
     });
@@ -874,16 +893,16 @@
       });
     }
 
-    // Click any Ideal quote paragraph to seek & play straight from that line!
+    // Click any Ideal quote paragraph to seek & play straight from its exact second!
     quoteLines.forEach((line) => {
       line.addEventListener('click', async () => {
-        const startRatio = parseFloat(line.dataset.start || '0');
+        const startSec = parseFloat(line.dataset.startSec || '0');
         try {
           if (Number.isFinite(audio.duration) && audio.duration > 0) {
-            audio.currentTime = startRatio * audio.duration;
+            audio.currentTime = Math.min(audio.duration, startSec);
             syncPlayerUI();
           } else {
-            pendingSeekRatio = startRatio;
+            pendingSeekSec = startSec;
           }
           await audio.play();
         } catch (_) {
@@ -950,7 +969,7 @@
   const comingToast = document.getElementById('coming-toast');
 
   const labNotes = [
-    '[LOG #01] Prof. Mornye lagi nyeruput teh dulu. Eksperimen PE-09 masih di-kalibrasi.',
+    '[LOG #01] Prof. Mornye lagi nyeruput teh dulu. Eksperimen PE-10 masih di-kalibrasi.',
     '[LOG #02] Aturan masuk PE-LAB sekarang makin ketat: wajib awalan "Pe-", yang bukan langsung pindah rak!',
     '[LOG #03] Portofolio utama & Digital Garden Fikri lagi ngantre di papan tulis — pantengin terus ya.',
     '[LOG #04] "One day, we will touch the stellar seas... setelah deploy eksperimen berikutnya beres."',
@@ -969,7 +988,108 @@
   }
 
   /* ==========================================================================
-     8. Compact Professor Mornye Stellar Reticle Cursor (Desktop Mouse Only)
+     8. Mobile PC-Recommended Advisory Modal (Dismissible)
+     ========================================================================== */
+  const pcModal = document.getElementById('pc-modal');
+  const pcModalThumb = document.getElementById('pc-modal-thumb');
+  const pcModalCode = document.getElementById('pc-modal-code');
+  const pcModalTitle = document.getElementById('pc-modal-title');
+  const pcModalDesc = document.getElementById('pc-modal-desc');
+  const pcModalSkip = document.getElementById('pc-modal-skip');
+  const pcModalContinue = document.getElementById('pc-modal-continue');
+
+  function isMobileDevice() {
+    return window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 768;
+  }
+
+  function hasSkippedPcWarning() {
+    try {
+      return window.sessionStorage.getItem('pe-lab-skip-pc-warn') === '1';
+    } catch (_) {
+      return false;
+    }
+  }
+
+  let lastTriggerEl = null;
+
+  function closePcModal() {
+    if (!pcModal || pcModal.hidden) return;
+    pcModal.hidden = true;
+    document.body.style.overflow = '';
+    if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+      lastTriggerEl.focus();
+      lastTriggerEl = null;
+    }
+  }
+
+  function openPcModal(card) {
+    if (!pcModal) return;
+    lastTriggerEl = card;
+
+    const title = card.querySelector('.project-card__title')?.textContent?.trim() || 'Project Ini';
+    const code = card.querySelector('.project-code')?.textContent?.trim() || 'PE-LAB';
+    const reason = card.dataset.pcReason
+      || `${title} didesain utama untuk layar PC / laptop demi pengalaman terbaik. Kamu tetap bisa lanjut buka di HP kalau mau coba.`;
+    const thumbImg = card.querySelector('.project-card__thumb img');
+    const isContain = card.querySelector('.project-card__thumb')?.classList.contains('project-card__thumb--contain');
+
+    if (pcModalCode) pcModalCode.textContent = `${code} · DESKTOP FIRST`;
+    if (pcModalTitle) pcModalTitle.textContent = `${title} lebih enak di PC`;
+    if (pcModalDesc) pcModalDesc.textContent = reason;
+    if (pcModalContinue) pcModalContinue.setAttribute('href', card.getAttribute('href') || '#');
+    if (pcModalSkip) pcModalSkip.checked = false;
+
+    if (pcModalThumb) {
+      pcModalThumb.innerHTML = '';
+      pcModalThumb.classList.toggle('is-contain', Boolean(isContain));
+      if (thumbImg) {
+        const clone = thumbImg.cloneNode(true);
+        clone.removeAttribute('loading');
+        pcModalThumb.appendChild(clone);
+      }
+    }
+
+    pcModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (pcModalContinue) pcModalContinue.focus();
+  }
+
+  if (pcModal) {
+    projectCards.forEach((card) => {
+      if (card.dataset.pcRecommended !== 'true') return;
+      card.addEventListener('click', (e) => {
+        if (!isMobileDevice() || hasSkippedPcWarning()) return;
+        e.preventDefault();
+        openPcModal(card);
+      });
+    });
+
+    pcModal.querySelectorAll('[data-modal-close]').forEach((el) => {
+      el.addEventListener('click', closePcModal);
+    });
+
+    if (pcModalContinue) {
+      pcModalContinue.addEventListener('click', () => {
+        if (pcModalSkip && pcModalSkip.checked) {
+          try {
+            window.sessionStorage.setItem('pe-lab-skip-pc-warn', '1');
+          } catch (_) {
+            // Ignore sessionStorage errors
+          }
+        }
+        closePcModal();
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !pcModal.hidden) {
+        closePcModal();
+      }
+    });
+  }
+
+  /* ==========================================================================
+     9. Compact Professor Mornye Stellar Reticle Cursor + Click Ripple (Desktop)
      ========================================================================== */
   const cursorCore = document.getElementById('cursor-core');
   const cursorRing = document.getElementById('cursor-ring');
@@ -983,8 +1103,8 @@
     let ringY = -100;
     let ringRaf = null;
 
-    const interactiveSelector = 'a, button, [role="slider"], .ideal-quote__line';
-    const textInputSelector = 'input, textarea, select';
+    const interactiveSelector = 'a, button, [role="slider"], .ideal-quote__line, .pc-modal__check';
+    const textInputSelector = 'input[type="search"], input[type="text"], textarea, select';
 
     function animateRing() {
       const dx = targetX - ringX;
@@ -1009,6 +1129,16 @@
       }
     }
 
+    function spawnClickRipple(x, y) {
+      const ripple = document.createElement('span');
+      ripple.className = 'cursor-ripple';
+      ripple.style.setProperty('--rx', `${x}px`);
+      ripple.style.setProperty('--ry', `${y}px`);
+      document.body.appendChild(ripple);
+      ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
+      window.setTimeout(() => ripple.remove(), 450);
+    }
+
     window.addEventListener(
       'pointermove',
       (e) => {
@@ -1027,8 +1157,8 @@
           cursorRing.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
         }
 
-        // Core diamond tracks 1:1 with zero lerp lag
-        cursorCore.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) rotate(45deg)`;
+        // Core tracks 1:1 with zero lerp lag; ::before handles smooth lock-on morph
+        cursorCore.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
         ensureRingLoop();
 
         const targetEl = e.target instanceof Element ? e.target : null;
@@ -1047,7 +1177,11 @@
       'pointerdown',
       (e) => {
         if (e.pointerType !== 'mouse' || !activated) return;
+        cursorCore.classList.add('is-pressed');
         cursorRing.classList.add('is-pressed');
+        if (!cursorCore.classList.contains('is-hidden')) {
+          spawnClickRipple(e.clientX, e.clientY);
+        }
       },
       { passive: true }
     );
@@ -1055,6 +1189,7 @@
     window.addEventListener(
       'pointerup',
       () => {
+        cursorCore.classList.remove('is-pressed');
         cursorRing.classList.remove('is-pressed');
       },
       { passive: true }
@@ -1075,6 +1210,7 @@
     window.addEventListener('blur', () => {
       cursorCore.classList.remove('is-visible');
       cursorRing.classList.remove('is-visible');
+      cursorCore.classList.remove('is-pressed');
       cursorRing.classList.remove('is-pressed');
     });
   }

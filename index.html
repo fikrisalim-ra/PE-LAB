@@ -111,7 +111,7 @@
             <div class="hero-stats">
               <button type="button" class="stat-chip stat-chip--interactive" data-jump="all-projects"
                 title="Lihat semua project aktif">
-                <span class="stat-chip__val">12</span>
+                <span class="stat-chip__val">13</span>
                 <span class="stat-chip__label">Active Projects</span>
               </button>
               <button type="button" class="stat-chip stat-chip--interactive" data-jump="coming-soon"
@@ -136,10 +136,10 @@
         <div class="filter-pills" id="filter-pills" role="tablist" aria-label="Filter kategori project">
           <span class="filter-indicator" id="filter-indicator" aria-hidden="true"></span>
           <button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-filter="all">
-            Semua <span class="filter-pill__count">12</span>
+            Semua <span class="filter-pill__count">13</span>
           </button>
           <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="pe-lab">
-            PE-Lab <span class="filter-pill__count">8</span>
+            PE-Lab <span class="filter-pill__count">9</span>
           </button>
           <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="side">
             Skripsi &amp; Side <span class="filter-pill__count">2</span>
@@ -194,7 +194,7 @@
       </div>
 
       <!-- ==================================================================
-           SECTION 1: PE-LAB EXPERIMENTS (8 ACTIVE + COMING SOON)
+           SECTION 1: PE-LAB EXPERIMENTS (9 ACTIVE + COMING SOON)
            ================================================================== -->
       <section class="category-section reveal" id="pe-lab" data-section="pe-lab" aria-labelledby="pe-lab-heading">
         <div class="section-head">
@@ -203,7 +203,7 @@
               aria-hidden="true" />
             <h2 id="pe-lab-heading" class="section-head__title">PE-LAB Experiments</h2>
           </div>
-          <span class="section-head__count" data-count-for="pe-lab">08 DEPLOYED</span>
+          <span class="section-head__count" data-count-for="pe-lab">09 DEPLOYED</span>
         </div>
 
         <div class="project-grid" data-view-container>
@@ -229,7 +229,8 @@
 
           <!-- PE-02: Penghitaman -->
           <a href="https://fikrisalim-ra.github.io/Penghitaman/" target="_blank" rel="noopener noreferrer"
-            class="project-card glass-panel" data-category="pe-lab"
+            class="project-card glass-panel" data-category="pe-lab" data-pc-recommended="true"
+            data-pc-reason="Kontrol editing dan preview gambar di Penghitaman jauh lebih nyaman di layar PC atau laptop."
             data-search="penghitaman meme lab karakter waifu pe-02">
             <div class="project-card__thumb project-card__thumb--top">
               <img src="Thumbnail/Penghitaman.jpg" alt="Ikon Penghitaman" loading="lazy" />
@@ -238,6 +239,7 @@
               <div class="project-card__top">
                 <span class="project-code">PE-02</span>
                 <span class="project-tag">Meme Lab</span>
+                <span class="pc-only-pill" title="Pengalaman terbaik di PC">PC Best</span>
               </div>
               <h3 class="project-card__title">Penghitaman</h3>
               <p class="project-card__desc">
@@ -249,7 +251,8 @@
 
           <!-- PE-03: Penghapusan -->
           <a href="https://fikrisalim-ra.github.io/Penghapusan/" target="_blank" rel="noopener noreferrer"
-            class="project-card glass-panel" data-category="pe-lab"
+            class="project-card glass-panel" data-category="pe-lab" data-pc-recommended="true"
+            data-pc-reason="Seleksi area dan alat magic wand di Penghapusan dirancang untuk presisi mouse di PC atau laptop."
             data-search="penghapusan utility magic wand photoshop illustrator pe-03">
             <div class="project-card__thumb">
               <img src="Thumbnail/Penghapusan.png" alt="Ikon Penghapusan" loading="lazy" />
@@ -258,6 +261,7 @@
               <div class="project-card__top">
                 <span class="project-code">PE-03</span>
                 <span class="project-tag">Utility</span>
+                <span class="pc-only-pill" title="Pengalaman terbaik di PC">PC Best</span>
               </div>
               <h3 class="project-card__title">Penghapusan</h3>
               <p class="project-card__desc">
@@ -289,7 +293,8 @@
 
           <!-- PE-05: Pengukuran -->
           <a href="https://fikrisalim-ra.github.io/Pengukuran/" target="_blank" rel="noopener noreferrer"
-            class="project-card glass-panel" data-category="pe-lab"
+            class="project-card glass-panel" data-category="pe-lab" data-pc-recommended="true"
+            data-pc-reason="Benchmark stamina osu!mania dan analisis replay di Pengukuran butuh keyboard serta layar PC biar maksimal."
             data-search="pengukuran osu mania stamina benchmark replay ln pe-05">
             <div class="project-card__thumb project-card__thumb--contain">
               <img src="Thumbnail/Pengukuran.png" alt="Ikon Pengukuran" loading="lazy" />
@@ -298,6 +303,7 @@
               <div class="project-card__top">
                 <span class="project-code">PE-05</span>
                 <span class="project-tag">osu!mania</span>
+                <span class="pc-only-pill" title="Pengalaman terbaik di PC">PC Best</span>
               </div>
               <h3 class="project-card__title">Pengukuran</h3>
               <p class="project-card__desc">
@@ -367,6 +373,27 @@
             </div>
             <span class="arrow-circle" aria-hidden="true">↗</span>
           </a>
+
+          <!-- PE-09: Pencerahan -->
+          <a href="https://fikrisalim-ra.github.io/Pencerahan/" target="_blank" rel="noopener noreferrer"
+            class="project-card glass-panel" data-category="pe-lab"
+            data-search="pencerahan cahaya sinar terang pencerahan lab pe-09">
+            <div class="project-card__thumb">
+              <img src="Thumbnail/pencerahan.jpg" alt="Ikon Pencerahan" loading="lazy" />
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__top">
+                <span class="project-code">PE-09</span>
+                <span class="project-tag project-tag--gold">PE-Lab</span>
+              </div>
+              <h3 class="project-card__title">Pencerahan</h3>
+              <!-- Edit deskripsi manual di sini -->
+              <p class="project-card__desc">
+                Kebalikan dari Penghitaman — biar makin terang dan tercerahkan ✨
+              </p>
+            </div>
+            <span class="arrow-circle" aria-hidden="true">↗</span>
+          </a>
         </div>
 
         <!-- Coming Soon Slot inside PE-LAB -->
@@ -378,7 +405,7 @@
 
             <div class="coming-card__body">
               <div class="project-card__top">
-                <span class="project-code project-code--gold">PE-09 // ???</span>
+                <span class="project-code project-code--gold">PE-10 // ???</span>
                 <span class="coming-badge">
                   <span class="coming-badge__pulse" aria-hidden="true"></span>
                   IN ORBIT
@@ -561,8 +588,9 @@
 
             <div class="voice-progress" id="voice-progress" role="slider" tabindex="0"
               aria-label="Progress audio voice Mornye" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-              <div class="voice-progress__track">
+              <div class="voice-progress__track" id="voice-progress-track">
                 <div class="voice-progress__fill" id="voice-progress-fill"></div>
+                <div class="voice-progress__markers" id="voice-progress-markers" aria-hidden="true"></div>
                 <div class="voice-progress__thumb" id="voice-progress-thumb"></div>
               </div>
             </div>
@@ -590,19 +618,22 @@
           </div>
         </div>
 
-        <!-- Script / Transcript (klik paragraf untuk lompat ke bagian audionya) -->
+        <!-- Script / Transcript (4 paragraf dengan timing detik akurat — klik paragraf untuk lompat audio) -->
         <blockquote class="ideal-quote" id="ideal-quote">
-          <p class="ideal-quote__line" data-start="0" data-end="0.34" title="Klik untuk putar dari bagian ini">
+          <p class="ideal-quote__line" data-start-sec="0" data-end-sec="14" title="Klik untuk putar dari 00:00">
             "Long before humanity was born, the stars were already there. When we gaze up at their radiance, we're
             seeing only a fragment of time, cast across the depths of the universe.
           </p>
-          <p class="ideal-quote__line" data-start="0.34" data-end="0.78" title="Klik untuk putar dari bagian ini">
+          <p class="ideal-quote__line" data-start-sec="14" data-end-sec="29" title="Klik untuk putar dari 00:14">
             Yet, small as we may be, we dare to dream of crossing that vast gulf of space. With our fleeting forms, we
-            challenge that ancient silence. We will prove that the beyond is not unreachable, and that one day, we will
-            touch the stellar seas ourselves.
+            challenge that ancient silence.
           </p>
-          <p class="ideal-quote__line ideal-quote__line--closing" data-start="0.78" data-end="1.01"
-            title="Klik untuk putar dari bagian ini">
+          <p class="ideal-quote__line" data-start-sec="29" data-end-sec="45.5" title="Klik untuk putar dari 00:29">
+            We will prove that the beyond is not unreachable, and that one day, we will touch the stellar seas
+            ourselves.
+          </p>
+          <p class="ideal-quote__line ideal-quote__line--closing" data-start-sec="45.5" data-end-sec="9999"
+            title="Klik untuk putar dari 00:45">
             That is the future I wish to reach... together, with everyone."
           </p>
         </blockquote>
@@ -651,6 +682,51 @@
       <polyline points="18 15 12 9 6 15" />
     </svg>
   </button>
+
+  <!-- Mobile PC-Recommended Advisory Modal -->
+  <div class="pc-modal" id="pc-modal" role="dialog" aria-modal="true" aria-labelledby="pc-modal-title"
+    aria-describedby="pc-modal-desc" hidden>
+    <div class="pc-modal__backdrop" data-modal-close></div>
+    <div class="pc-modal__card glass-panel">
+      <button type="button" class="pc-modal__close" data-modal-close aria-label="Tutup himbauan">×</button>
+
+      <div class="pc-modal__badge">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="14" rx="2" />
+          <line x1="8" y1="21" x2="16" y2="21" />
+          <line x1="12" y1="17" x2="12" y2="21" />
+        </svg>
+        <span>REKOMENDASI PC / LAPTOP</span>
+      </div>
+
+      <div class="pc-modal__project">
+        <div class="pc-modal__thumb" id="pc-modal-thumb"></div>
+        <div>
+          <div class="pc-modal__kicker" id="pc-modal-code">PE-LAB</div>
+          <h3 class="pc-modal__title" id="pc-modal-title">Lebih Nyaman di PC</h3>
+        </div>
+      </div>
+
+      <p class="pc-modal__desc" id="pc-modal-desc">
+        Project ini didesain utama untuk layar PC / laptop demi pengalaman terbaik. Kamu tetap bisa lanjut buka dari HP
+        kalau mau coba langsung.
+      </p>
+
+      <label class="pc-modal__check">
+        <input type="checkbox" id="pc-modal-skip" />
+        <span>Jangan ingatkan lagi di sesi ini</span>
+      </label>
+
+      <div class="pc-modal__actions">
+        <button type="button" class="pc-modal__btn pc-modal__btn--ghost" data-modal-close>Tutup</button>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="pc-modal__btn pc-modal__btn--primary"
+          id="pc-modal-continue">
+          Tetap Buka <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
 
   <!-- Compact Professor Mornye Stellar Reticle Cursor (Desktop Mouse Only) -->
   <div class="mornye-cursor-ring" id="cursor-ring" aria-hidden="true">
